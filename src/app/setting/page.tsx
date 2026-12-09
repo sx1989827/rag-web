@@ -6,6 +6,7 @@ import {useRef, useState} from "react";
 import {useImmer} from "use-immer";
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/ui/table";
 import {toast} from "@/components/ui/toast";
+import {UPLOAD_URL} from "@/lib/backend";
 interface Item {
     id:number,
     path:string
@@ -57,7 +58,7 @@ export default function Setting() {
                         if(files.length >0) {
                             setUploading(true);
                             const xhr = new XMLHttpRequest();
-                            xhr.open("POST", "/api/upload");
+                            xhr.open("POST", UPLOAD_URL);
                             xhr.responseType = "json";
                             xhr.upload.onprogress = event => {
                                 if (event.lengthComputable) {

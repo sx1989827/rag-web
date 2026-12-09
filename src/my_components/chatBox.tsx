@@ -10,6 +10,7 @@ import {useEffect, useEffectEvent, useRef, useState} from "react";
 import {useImmer} from "use-immer";
 import MarkdownContent from "@/my_components/markdown";
 import {Textarea} from "@/components/ui/textarea";
+import {WS_CHAT_URL} from "@/lib/backend";
 
 interface Message {
     id: string
@@ -89,7 +90,7 @@ export default function ChatBox() {
         setLoading(false)
     })
     useEffect(() => {
-        const socket = new WebSocket("/ws/chat");
+        const socket = new WebSocket(WS_CHAT_URL);
 
         ws.current = socket;
 
