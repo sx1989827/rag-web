@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { BACKEND_URL } from "./src/lib/backend";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -11,11 +12,11 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/api/:path*",
-        destination: "http://127.0.0.1:8000/:path*"
+        destination: `${BACKEND_URL}/:path*`
       },
       {
         source: "/ws/:path*",
-        destination: "http://127.0.0.1:8000/ws/:path*"
+        destination: `${BACKEND_URL}/ws/:path*`
       }
     ];
   }
