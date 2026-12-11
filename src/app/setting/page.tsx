@@ -17,6 +17,7 @@ export default function Setting() {
     const [progressValue,setProgressValue] = useState<number>(0)
     const [uploading,setUploading] = useState<boolean>(false)
     const inputRef = useRef<HTMLInputElement>(null);
+    const hash=window.location.hash.slice(1);
     async function onRefresh() {
         const res=await fetch("/api/list_book")
         const obj=await res.json()
@@ -88,10 +89,10 @@ export default function Setting() {
                     }}
                 />
 
-                <Button variant={"outline"} onClick={() => inputRef.current?.click()}>
+                {hash=="lovefeiyang" &&<Button variant={"outline"} onClick={() => inputRef.current?.click()}>
                     <UploadIcon/>
                     Upload
-                </Button>
+                </Button>}
                 {uploading && <Progress className={"w-1/2"} value={progressValue}>
                     <ProgressLabel>Upload progress</ProgressLabel>
                     <ProgressValue />
