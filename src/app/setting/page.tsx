@@ -20,6 +20,7 @@ export default function Setting() {
     const [hash, setHash] = useState("");
     useEffect(() => {
         setHash(window.location.hash.slice(1));
+        onRefresh()
     }, []);
     async function onRefresh() {
         const res=await fetch("/api/list_book")
