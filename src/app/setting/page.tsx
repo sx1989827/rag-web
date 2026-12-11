@@ -2,7 +2,7 @@
 import {Button} from "@/components/ui/button";
 import {DeleteIcon, RefreshCcwDotIcon, TrashIcon, UploadIcon} from "lucide-react";
 import {Progress,ProgressLabel,ProgressValue} from "@/components/ui/progress";
-import {useRef, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {useImmer} from "use-immer";
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/ui/table";
 import {toast} from "@/components/ui/toast";
@@ -17,7 +17,10 @@ export default function Setting() {
     const [progressValue,setProgressValue] = useState<number>(0)
     const [uploading,setUploading] = useState<boolean>(false)
     const inputRef = useRef<HTMLInputElement>(null);
-    const hash=window.location.hash.slice(1);
+    const [hash, setHash] = useState("");
+    useEffect(() => {
+        setHash(window.location.hash.slice(1));
+    }, []);
     async function onRefresh() {
         const res=await fetch("/api/list_book")
         const obj=await res.json()
